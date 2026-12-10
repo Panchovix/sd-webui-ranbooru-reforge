@@ -1,4 +1,8 @@
 .vscode/
 deploy.ps1
-__pycache__
-user
+__pycache__/
+*.pyc
+.pytest_cache/
+user/
+*.sqlite
+*.sqlite-journal

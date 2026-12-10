@@ -1,4 +1,14 @@
-# Ranbooru
+# Ranbooru (reForge fork)
+
+> **reForge port:** Forked from [Inzaniak/sd-webui-ranbooru](https://github.com/Inzaniak/sd-webui-ranbooru) (`reforge` branch) for [stable-diffusion-webui-reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 4).
+>
+> **What changed in this fork:**
+> - **Dynamic Prompts coexistence:** Executes in `process()` with `sorting_priority = 50` (after `sd-dynamic-prompts` at `0`), expanding `{a|b}` and `__wildcard__` per image first and injecting random booru tags into `p.all_prompts` / `p.all_hr_prompts` without overwriting combinatorial batches or feeding raw booru tags into Dynamic Prompts.
+> - **`[ranbooru]` placeholders & insert position:** Place `[ranbooru]` or category placeholders (`[ranbooru:general]`, `[ranbooru:character]`, `[ranbooru:copyright]`, `[ranbooru:artist]`, `[ranbooru:meta]`) anywhere in your prompt, e.g. `masterpiece, __character__, {day|night}, [ranbooru], __style__`. When no placeholder is present, choose `Append (End)`, `Prepend (Start)`, or `Replace`.
+> - **Category selection (Danbooru / AIBooru / e621):** Pick which tag categories to include (`general`, `character`, `copyright`, `artist`, `meta`) instead of flattening everything together.
+> - **Word-boundary quick filters (all boorus):** Exclude `Hair & Eyes`, `Body & Physique`, `Clothing`, or `Background` tags safely on token boundaries (so `long_hair`/`blue_eyes` are removed while `chair`/`armchair` stay untouched).
+> - **Gradio 4 & stability fixes:** Replaced removed `gr.Box` / `.update()` helpers, fixed `Negative` mode on reForge/native models (removed A1111 1-arg `model_hijack.get_prompt_lengths`), isolated HTTP caching via per-session `requests_cache.CachedSession` instead of global monkey-patching, kept Gelbooru credentials out of `config.json` (`do_not_save_to_config = True`), fixed `e621.get_post()`, Danbooru 2-tag search limit handling, and `random_number` sampling when posts < batch size.
+
 ![Alt text](pics/ranbooru.png)
 Ranbooru is an extension for the [automatic111 Stable Diffusion UI](https://github.com/AUTOMATIC1111/stable-diffusion-webui). The purpose of this extension is to add a panel that gets a random set of tags from boorus pictures. This is mostly being used to help me test my checkpoints on a large variety of tags.
 ![Alt text](pics/image.png)
