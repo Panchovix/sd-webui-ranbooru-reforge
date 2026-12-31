@@ -328,7 +328,7 @@ def run_checks(temp_user_dir):
     finally:
         mod._build_session = orig_build_session
 
-    # 7. Gradio 4 UI, parameter alignment, ratings list, and credential config hygiene
+    # 7. Gradio 6 UI, parameter alignment, ratings list, and credential config hygiene
     rating_upd = mod.get_available_ratings("danbooru")
     assert isinstance(rating_upd["choices"], list)
     assert "Sensitive" in rating_upd["choices"]
